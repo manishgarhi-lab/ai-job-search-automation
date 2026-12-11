@@ -1,0 +1,1015 @@
+{
+  "name": "AI Job Assistant – Daily Job Search",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 17
+            }
+          ]
+        }
+      },
+      "id": "2d9d6f53-5ebb-4171-bbfb-9af22bb3d476",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -976,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3822284d-13ab-4d21-a288-e0df8bc954df",
+              "name": "candidate_name",
+              "value": "Manish Kumar",
+              "type": "string"
+            },
+            {
+              "id": "5553e902-ffbe-4df6-a9dc-af833b461e08",
+              "name": "education",
+              "value": "Graduation",
+              "type": "string"
+            },
+            {
+              "id": "7d7cad13-f37c-4714-a9c9-84d4ae8b0ea6",
+              "name": "location",
+              "value": "Rewari, Haryana",
+              "type": "string"
+            },
+            {
+              "id": "64914a49-e575-4b9c-9aa0-e3cc9f9a4337",
+              "name": "profession",
+              "value": "AI Automation",
+              "type": "string"
+            },
+            {
+              "id": "bab801ea-735b-4804-a1b4-d3a40f57a6be",
+              "name": "n8n",
+              "value": "Independent",
+              "type": "string"
+            },
+            {
+              "id": "077b16be-e2f0-47d2-9da2-cb0ec209ca89",
+              "name": "google_sheets",
+              "value": "Independent",
+              "type": "string"
+            },
+            {
+              "id": "6b4beef1-5d8a-4bb2-8f81-30119e7d0682",
+              "name": "javascript",
+              "value": "Basic",
+              "type": "string"
+            },
+            {
+              "id": "1f59b983-84a1-49bf-8429-4a0c51b97c7d",
+              "name": "api_webhooks",
+              "value": "Independent",
+              "type": "string"
+            },
+            {
+              "id": "798bc259-735e-4cad-8792-c9bd1f80f7f4",
+              "name": "error_handling",
+              "value": "Independent",
+              "type": "string"
+            },
+            {
+              "id": "36fbe10d-5ebc-4497-91ab-8a9cdedfbc38",
+              "name": "documentation",
+              "value": "Basic",
+              "type": "string"
+            },
+            {
+              "id": "918e775d-a6cb-439a-92d9-6b316a466f0b",
+              "name": "job_preference",
+              "value": "Remote",
+              "type": "string"
+            },
+            {
+              "id": "fa540f4d-b6ad-49e7-9904-8f2cd16b532c",
+              "name": "salary_min",
+              "value": "30000",
+              "type": "number"
+            },
+            {
+              "id": "2276a6ce-5a86-47ce-b0c3-3aa28fb1435b",
+              "name": "salary_max",
+              "value": "35000",
+              "type": "number"
+            },
+            {
+              "id": "936528f7-76b7-4db3-b760-74f9bbf341da",
+              "name": "salary_currency",
+              "value": "INR",
+              "type": "string"
+            },
+            {
+              "id": "28af3ac5-66d0-4e38-90f2-24a603041430",
+              "name": "preferred_country",
+              "value": "Global",
+              "type": "string"
+            },
+            {
+              "id": "6ec61507-46ca-49a3-a6d4-1e4e1ae7a706",
+              "name": "salary_period",
+              "value": "Monthly",
+              "type": "string"
+            },
+            {
+              "id": "f275c642-2a78-4f0e-b919-d2e082e683c4",
+              "name": "employment_preferences",
+              "value": "[\"contract\",\"freelance\",\"part_time\",\"full_time_contract\"]",
+              "type": "array"
+            },
+            {
+              "id": "ab9c6e4f-41df-4f19-a38e-d8469c33a2db",
+              "name": "permanent_full_time",
+              "value": false,
+              "type": "boolean"
+            },
+            {
+              "id": "138074e7-4f84-45cf-87b5-2a6d446eb901",
+              "name": "available_from",
+              "value": "16:00",
+              "type": "string"
+            },
+            {
+              "id": "5a269f84-3c65-4cce-8819-0fc05291ff67",
+              "name": "available_until",
+              "value": "00:00",
+              "type": "string"
+            },
+            {
+              "id": "98a309ee-014d-4738-8407-ae5f39bb1d98",
+              "name": "timezone",
+              "value": "Asia/Kolkata",
+              "type": "string"
+            },
+            {
+              "id": "f1ab0f75-212c-4c7e-b67e-26cecc518fed",
+              "name": "working_hours_rule",
+              "value": "All work must fit within 16:00-00:00 IST",
+              "type": "string"
+            },
+            {
+              "id": "f36d99fb-a185-4924-a0f5-7d832a45fdbe",
+              "name": "time_zone_matching",
+              "value": "Convert employer working hours to Asia/Kolkata before eligibility check",
+              "type": "string"
+            },
+            {
+              "id": "81585749-b676-4a91-ae06-26b10fd7edbf",
+              "name": "languages",
+              "value": "[\"Hindi\", \"English\"]",
+              "type": "array"
+            },
+            {
+              "id": "1d207b70-366f-4708-ba9f-0f76eb17be75",
+              "name": "experience_years",
+              "value": 0,
+              "type": "number"
+            },
+            {
+              "id": "f9d4e088-88fc-49ab-8004-e8fcb741a562",
+              "name": "ai_automation_experience_years",
+              "value": 0,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "97cd929d-9dc6-4841-b5b9-038a6746676d",
+      "name": "Candidate Profile",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -832,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://remotive.com/api/remote-jobs",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "7cbd56ba-65f2-4bc0-977d-bae5ce9a4fc8",
+      "name": "HTTP Request",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -672,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "jobs",
+        "options": {}
+      },
+      "id": "79521fb4-1867-48b3-842a-d1325c42ab40",
+      "name": "Split Out",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        -512,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "1bd9c53e-31d8-46fc-a21a-244e5df5856a",
+              "leftValue": "={{    (     ($json.title || \"\") + \" \" +     ($json.category || \"\") + \" \" +     ($json.description || \"\")   ).toLowerCase() }}",
+              "rightValue": "automation",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "bc283d96-7cea-406a-a461-7c200f897279",
+              "leftValue": "={{   (     ($json.title || \"\") + \" \" +     ($json.category || \"\") + \" \" +     ($json.description || \"\")   ).toLowerCase() }}",
+              "rightValue": "n8n",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "028c8c68-e0dc-487b-bc3c-648500c87c96",
+              "leftValue": "={{   (     ($json.title || \"\") + \" \" +     ($json.category || \"\") + \" \" +     ($json.description || \"\")   ).toLowerCase() }}",
+              "rightValue": "automation",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "f7159426-e51e-462e-963b-1246d91fbb97",
+              "leftValue": "={{   (     ($json.title || \"\") + \" \" +     ($json.category || \"\") + \" \" +     ($json.description || \"\")   ).toLowerCase() }}",
+              "rightValue": "n8n",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "24b39feb-1320-4084-901b-dbd51362e9ea",
+              "leftValue": "={{   (     ($json.title || \"\") + \" \" +     ($json.category || \"\") + \" \" +     ($json.description || \"\")   ).toLowerCase() }}",
+              "rightValue": "workflow",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "562b9ffa-0837-48bd-ad35-e95ed821b9e3",
+              "leftValue": "={{   (     ($json.title || \"\") + \" \" +     ($json.category || \"\") + \" \" +     ($json.description || \"\")   ).toLowerCase() }}",
+              "rightValue": "API",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "643caef2-cd6a-494e-acd1-c61bafe7b46a",
+              "leftValue": "={{   (     ($json.title || \"\") + \" \" +     ($json.category || \"\") + \" \" +     ($json.description || \"\")   ).toLowerCase() }}",
+              "rightValue": "Google Sheets",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "29f2a4a9-0701-414b-8970-926fadd5b815",
+              "leftValue": "={{   (     ($json.title || \"\") + \" \" +     ($json.category || \"\") + \" \" +     ($json.description || \"\")   ).toLowerCase() }}",
+              "rightValue": "no-code",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "6bbedcde-789a-4fe3-87df-14c56fd85f70",
+              "leftValue": "={{   (     ($json.title || \"\") + \" \" +     ($json.category || \"\") + \" \" +     ($json.description || \"\")   ).toLowerCase() }}",
+              "rightValue": "integration",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "id": "d31d95f3-e8da-4797-a12d-03a875a44989",
+      "name": "Filter Relevant Jobs",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        -336,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const jobs = $input.all();\nconst profile = $(\"Candidate Profile\").first().json;\n\n// =====================================================\n// 1. CANDIDATE PROFILE\n// =====================================================\nconst candidateName = profile.candidate_name || \"Candidate\";\nconst candidateTimezone = profile.timezone || \"Asia/Kolkata\";\nconst availableFrom = profile.available_from || \"16:00\";\nconst availableUntil = profile.available_until || \"00:00\";\nconst allowedEmployment = (profile.employment_preferences || []).map(x => String(x).toLowerCase());\nconst permanentFullTimeAllowed = profile.permanent_full_time === true; // User accepts permanent full-time if shift fits 16:00-00:00 IST.\nconst candidateExperience = Number(profile.experience_years ?? 0);\nconst candidateAutomationExperience = Number(profile.ai_automation_experience_years ?? 0);\nconst candidateLanguages = (Array.isArray(profile.languages) ? profile.languages : [])\n  .map(x => String(x).toLowerCase().trim()).filter(Boolean);\n\n// Candidate skills are based on the profile fields, not generic job tags.\n\nconst candidateSkills = [\n  { key: \"n8n\", points: 12, profileField: \"n8n\" },\n  { key: \"google sheets\", points: 7, profileField: \"google_sheets\" },\n  { key: \"javascript\", points: 7, profileField: \"javascript\" },\n  { key: \"api\", points: 10, profileField: \"api_webhooks\" },\n  { key: \"error handling\", points: 3, profileField: \"error_handling\" },\n  { key: \"documentation\", points: 2, profileField: \"documentation\" },\n  { key: \"json\", points: 4, profileField: null }\n].filter(s => !s.profileField || profile[s.profileField]);\n\n\n// =====================================================\n// 2. GENERAL HELPERS\n// =====================================================\nfunction cleanText(value) {\n  return String(value ?? \"\")\n    .replace(/<[^>]*>/g, \" \")\n    .replace(/&nbsp;/gi, \" \")\n    .replace(/&amp;/gi, \"&\")\n    .replace(/\\s+/g, \" \")\n    .toLowerCase().trim();\n}\nfunction escapeRegex(value) {\n  return value.replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\");\n}\nfunction hasAny(text, patterns) {\n  return patterns.some(p => p.test(text));\n}\nfunction parse24(value) {\n  const m = String(value ?? \"\").match(/^(\\d{1,2}):(\\d{2})$/);\n  if (!m) return null;\n  const h = Number(m[1]), min = Number(m[2]);\n  return h <= 23 && min <= 59 ? h * 60 + min : null;\n}\nfunction parseClock(value) {\n  const m = String(value).match(/^(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm)$/i);\n  if (!m) return null;\n  let h = Number(m[1]);\n  const min = Number(m[2] || 0);\n  if (h < 1 || h > 12 || min > 59) return null;\n  if (m[3].toLowerCase() === \"am\" && h === 12) h = 0;\n  if (m[3].toLowerCase() === \"pm\" && h !== 12) h += 12;\n  return h * 60 + min;\n}\nfunction unique(arr) { return [...new Set(arr)]; }\n\n// =====================================================\n// 3. ROLE CLASSIFICATION\n// =====================================================\nconst relevantRolePatterns = [\n  /\\bn8n\\b/i, /\\bworkflow automation\\b/i, /\\bautomation (developer|specialist|engineer|consultant)\\b/i,\n  /\\bai automation\\b/i, /\\bno.?code automation\\b/i, /\\bintegration (developer|specialist|engineer)\\b/i,\n  /\\bprocess automation\\b/i, /\\brpa developer\\b/i, /\\bworkflow developer\\b/i\n];\nconst relatedRolePatterns = [\n  /\\bapi integration\\b/i, /\\bai (developer|engineer)\\b/i,\n  /\\bbusiness systems analyst\\b/i, /\\btechnical operations\\b/i,\n  /\\bautomation analyst\\b/i, /\\bintegration analyst\\b/i\n];\nconst clearlyUnrelatedRolePatterns = [\n  /\\b(customer service|customer support|call center|sales representative|inside sales|content creator|copywriter|writer|patient care|service desk|wordpress developer|react developer|data engineer|data scientist|full.?stack developer|frontend developer|backend developer|mobile developer|devops engineer)\\b/i\n];\n\n// =====================================================\n// 4. TIME ZONE AND WORKING-HOURS CHECK\n// =====================================================\nconst timezoneMap = {\n  ET: \"America/New_York\", EST: \"America/New_York\", EDT: \"America/New_York\",\n  CT: \"America/Chicago\", CST: \"America/Chicago\", CDT: \"America/Chicago\",\n  MT: \"America/Denver\", MST: \"America/Denver\", MDT: \"America/Denver\",\n  PT: \"America/Los_Angeles\", PST: \"America/Los_Angeles\", PDT: \"America/Los_Angeles\",\n  \"UK TIME\": \"Europe/London\", GMT: \"Europe/London\", BST: \"Europe/London\",\n  CET: \"Europe/Paris\", CEST: \"Europe/Paris\", UTC: \"UTC\"\n};\nfunction getTimeZone(text, job) {\n  const direct = job.timezone || job.time_zone || job.timeZone || \"\";\n  if (direct) {\n    try { new Intl.DateTimeFormat(\"en-US\", { timeZone: direct }); return direct; }\n    catch (e) { /* inspect description */ }\n  }\n  if (/\\b(india standard time|ist)\\b/i.test(text)) return \"Asia/Kolkata\";\n  const iana = text.match(/\\b(America\\/[A-Za-z_]+|Europe\\/[A-Za-z_]+|Asia\\/[A-Za-z_]+|Australia\\/[A-Za-z_]+)\\b/i);\n  if (iana) {\n    try { new Intl.DateTimeFormat(\"en-US\", { timeZone: iana[1] }); return iana[1]; }\n    catch (e) { return null; }\n  }\n  const abbr = text.match(/\\b(UK TIME|EST|EDT|CST|CDT|MST|MDT|PST|PDT|ET|CT|MT|PT|BST|GMT|CET|CEST|UTC)\\b/i);\n  if (abbr) return timezoneMap[abbr[1].toUpperCase()] || null;\n  return null;\n}\nfunction localParts(date, timezone) {\n  const parts = new Intl.DateTimeFormat(\"en-GB\", {\n    timeZone: timezone, year: \"numeric\", month: \"2-digit\", day: \"2-digit\",\n    hour: \"2-digit\", minute: \"2-digit\", hourCycle: \"h23\"\n  }).formatToParts(date);\n  const out = {};\n  for (const p of parts) if (p.type !== \"literal\") out[p.type] = Number(p.value);\n  return out;\n}\nfunction localToUtc(date, minutes, timezone) {\n  const targetDate = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 0, minutes));\n  const target = targetDate.getTime();\n  let guess = target;\n  for (let i = 0; i < 6; i++) {\n    const p = localParts(new Date(guess), timezone);\n    const represented = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);\n    const diff = target - represented;\n    if (!diff) break;\n    guess += diff;\n  }\n  const p = localParts(new Date(guess), timezone);\n  const represented = Date.UTC(p.year, p.month - 1, p.day, p.hour, p.minute);\n  return represented === target ? guess : null;\n}\nfunction checkWorkingHours(text, job) {\n  const shiftPattern = /(\\d{1,2}(?::\\d{2})?\\s*(?:am|pm))\\s*(?:-|–|to|until)\\s*(\\d{1,2}(?::\\d{2})?\\s*(?:am|pm))/i;\n  const m = text.match(shiftPattern);\n  if (!m) return { status: \"Needs Manual Review\", reason: \"Exact working hours not clearly mentioned\" };\n  const start = parseClock(m[1]), end = parseClock(m[2]);\n  if (start === null || end === null || start === end) return { status: \"Needs Manual Review\", reason: \"Working hours could not be parsed\" };\n  const employerTz = getTimeZone(text, job);\n  if (!employerTz) return { status: \"Needs Manual Review\", reason: \"Employer time zone not identified\" };\n  const candidateStartLimit = parse24(availableFrom);\n  let candidateEndLimit = parse24(availableUntil);\n  if (candidateStartLimit === null || candidateEndLimit === null) return { status: \"Needs Manual Review\", reason: \"Candidate availability configuration invalid\" };\n  if (candidateEndLimit <= candidateStartLimit) candidateEndLimit += 1440;\n  try { new Intl.DateTimeFormat(\"en-US\", { timeZone: candidateTimezone }); }\n  catch (e) { return { status: \"Needs Manual Review\", reason: \"Candidate timezone is invalid\" }; }\n\n  // Check both seasonal offsets so a daylight-saving change is less likely to be missed.\n  const now = new Date();\n  const dates = [\n    new Date(Date.UTC(now.getUTCFullYear(), 0, 15)),\n    new Date(Date.UTC(now.getUTCFullYear(), 6, 15))\n  ];\n  const fitsAll = [];\n  for (const date of dates) {\n    const employerStartUtc = localToUtc(date, start, employerTz);\n    const employerEndUtc = localToUtc(date, end <= start ? end + 1440 : end, employerTz);\n    if (employerStartUtc === null || employerEndUtc === null) return { status: \"Needs Manual Review\", reason: \"Timezone conversion is ambiguous for this shift\" };\n    const candidateDay = localParts(new Date(employerStartUtc), candidateTimezone);\n    const candidateMidnightUtc = localToUtc(new Date(Date.UTC(candidateDay.year, candidateDay.month - 1, candidateDay.day)), 0, candidateTimezone);\n    if (candidateMidnightUtc === null) return { status: \"Needs Manual Review\", reason: \"Candidate timezone conversion failed\" };\n    const cStart = (employerStartUtc - candidateMidnightUtc) / 60000;\n    const cEnd = (employerEndUtc - candidateMidnightUtc) / 60000;\n    fitsAll.push(cStart >= candidateStartLimit && cEnd <= candidateEndLimit);\n  }\n  if (fitsAll.every(Boolean)) return {\n    status: \"Eligible\", reason: \"Working hours fit candidate availability\",\n    employer_timezone: employerTz, candidate_timezone: candidateTimezone,\n    employer_shift: `${m[1]} - ${m[2]}`\n  };\n  return {\n    status: \"Reject\", reason: \"Working hours fall outside candidate availability\",\n    employer_timezone: employerTz, candidate_timezone: candidateTimezone,\n    employer_shift: `${m[1]} - ${m[2]}`\n  };\n}\n\n// =====================================================\n// 5. EXPERIENCE CHECK\n// =====================================================\nfunction checkExperience(text, title) {\n  const seniorTitle = /\\b(senior|sr\\.?|lead|staff|principal|director|head of|tech lead)\\b/i.test(title);\n  const patterns = [\n    /(\\d+)\\s*\\+?\\s*years?\\s+(?:of\\s+)?(?:relevant\\s+|professional\\s+|commercial\\s+)?(?:work\\s+)?experience/i,\n    /minimum\\s+(\\d+)\\s*years?/i,\n    /at\\s+least\\s+(\\d+)\\s*years?/i,\n    /(\\d+)\\s*\\+\\s*years?/i\n  ];\n  let match = null;\n  for (const p of patterns) { match = text.match(p); if (match) break; }\n  if (!match) {\n    if (seniorTitle) return { status: \"Needs Manual Review\", score: 5, reason: \"Senior or lead title; verify actual experience requirement\", requiredYears: null };\n    return { status: \"Not specified\", score: 12, reason: \"No explicit minimum experience requirement found\", requiredYears: null };\n  }\n  const required = Number(match[1]);\n  const context = text.slice(Math.max(0, match.index - 70), Math.min(text.length, match.index + match[0].length + 90));\n  const preferred = /\\b(preferred|preferable|nice to have|bonus|ideally|desired)\\b/i.test(context);\n  const mandatory = /\\b(required|minimum|must have|at least|need to have)\\b/i.test(context) || !preferred;\n  const relevantExperience = candidateAutomationExperience;\n  if (preferred) return { status: \"Needs Manual Review\", score: 8, reason: `${required}+ years preferred; candidate should decide whether to apply`, requiredYears: required };\n  if (required > relevantExperience) return {\n    status: \"Needs Manual Review\", score: 4,\n    reason: `Job asks ${required}+ years; candidate profile records ${relevantExperience} years of AI automation experience`,\n    requiredYears: required\n  };\n  return { status: \"Eligible\", score: 20, reason: \"Recorded AI automation experience meets stated requirement\", requiredYears: required };\n}\n\n// =====================================================\n// 6. LANGUAGE CHECK\n// =====================================================\nconst languageNames = [\n  \"english\", \"german\", \"french\", \"spanish\", \"italian\", \"portuguese\", \"dutch\",\n  \"mandarin\", \"chinese\", \"japanese\", \"korean\", \"arabic\", \"hindi\", \"russian\"\n];\nfunction checkLanguages(text) {\n  const required = [];\n  for (const lang of languageNames) {\n    const matches = [...text.matchAll(new RegExp(`\\\\b${escapeRegex(lang)}\\\\b`, \"gi\"))];\n\nfor (const match of matches) {\n  const position = match.index;\n  const nearby = text.slice(\n    Math.max(0, position - 70),\n    Math.min(text.length, position + 120)\n  );\n\n  if (/\\b(native|fluent|proficient|professional|business|c1|c2|b2|mandatory|required|must speak|written and spoken|language)\\b/i.test(nearby)) {\n    required.push(lang);\n    break;\n  }\n}\n    }\n\n  const uniqueRequired = unique(required);\n  if (!uniqueRequired.length) return { status: \"Eligible\", reason: \"No specific mandatory language requirement detected\", required: [] };\n  const missing = uniqueRequired.filter(lang => !candidateLanguages.some(c => c === lang || (lang === \"chinese\" && c === \"mandarin\")));\n  if (missing.length) return {\n  status: \"Reject\",\n  reason: `Mandatory language requirement not met: ${missing.join(\", \")}`,\n  required: uniqueRequired,\n  missing\n};\nreturn {\n  status: \"Needs Manual Review\",\n  reason: \"Language is listed, but candidate proficiency level is not recorded; verify required proficiency\",\n  required: uniqueRequired\n};\n\n}\n\n// =====================================================\n// 7. LOCATION CHECK\n// =====================================================\nfunction checkLocation(locationText, fullText) {\n  const loc = locationText || \"\";\n  \n  return {\n    status: \"Eligible\",\n    score: 10,\n    rejected: false,\n    reason: \"Worldwide location accepted; no geographic restriction\"\n  };\n}\n\n// =====================================================\n// 8. EMPLOYMENT TYPE CHECK\n// =====================================================\nfunction checkEmployment(jobType, fullText) {\n  const t = `${jobType} ${fullText}`;\n  const permanent = /\\b(permanent|permanent employee|permanent position)\\b/i.test(t) && !/\\b(non.?permanent|not permanent)\\b/i.test(t);\n  const contract = /\\b(contract|contractor|fixed.?term)\\b/i.test(t);\n  const freelance = /\\b(freelance|freelancer)\\b/i.test(t);\n  const partTime = /\\b(part.?time)\\b/i.test(t);\n  const fullTime = /\\b(full.?time)\\b/i.test(t) || /\\bfull_time\\b/i.test(jobType);\n  if (permanent) return {\n    type: \"Permanent Full-time\",\n    status: permanentFullTimeAllowed ? \"Eligible\" : \"Reject\",\n    reason: permanentFullTimeAllowed\n      ? \"Permanent full-time accepted; working-hours check still applies\"\n      : \"Permanent full-time not accepted in candidate profile\"\n  };\n  if (freelance || /\\bfreelance\\b/i.test(jobType)) return { type: \"Freelance\", status: allowedEmployment.includes(\"freelance\") ? \"Eligible\" : \"Reject\", reason: \"Freelance employment type checked\" };\n  if (partTime || /\\bpart_time\\b/i.test(jobType)) return { type: \"Part-time\", status: allowedEmployment.includes(\"part_time\") ? \"Eligible\" : \"Reject\", reason: \"Part-time employment type checked\" };\n  if (contract || /\\bcontract\\b/i.test(jobType)) {\n    const type = fullTime ? \"Full-time Contract\" : \"Contract\";\n    return { type, status: allowedEmployment.includes(\"contract\") || allowedEmployment.includes(\"full_time_contract\") ? \"Eligible\" : \"Reject\", reason: \"Contract employment type checked\" };\n  }\n  if (fullTime) return {\n    type: \"Full-time\",\n    status: (permanentFullTimeAllowed || allowedEmployment.includes(\"full_time\") || allowedEmployment.includes(\"full_time_contract\"))\n      ? \"Eligible\"\n      : \"Needs Manual Review\",\n    reason: \"Full-time employment accepted; actual working hours must fit candidate availability\"\n  };\n  return { type: \"Unknown\", status: \"Needs Manual Review\", reason: \"Employment type is unclear\" };\n}\n\n// =====================================================\n// 9. JOB EVALUATION\n// =====================================================\nreturn jobs.map(item => {\n  const job = item.json;\n  const title = cleanText(job.title);\n  const description = cleanText(job.description);\n  const category = cleanText(job.category);\n  const tags = Array.isArray(job.tags) ? job.tags.map(cleanText) : [];\n  const location = cleanText(job.candidate_required_location);\n  const jobType = cleanText(job.job_type);\n  const fullText = [title, category, description].join(\" \"); // Tags intentionally excluded from eligibility and main skill scoring.\n  const reasons = [];\n\n  // A. Evidence-based skill score: title/description are primary; tags add no score.\n  let skillScore = 0;\n  const matchedSkills = [];\n  for (const skill of candidateSkills) {\n    const re = new RegExp(`\\\\b${escapeRegex(skill.key)}\\\\b`, \"i\");\n    const inTitle = re.test(title);\n    const inDescription = re.test(description);\n    if (inTitle || inDescription) {\n      matchedSkills.push(skill.key);\n      skillScore += inTitle ? skill.points : Math.round(skill.points * 0.7);\n    }\n  }\n  skillScore = Math.min(skillScore, 45);\n\n  // \n// B. Role relevance: Job Title gets priority.\nlet roleScore = 0;\nlet roleRelevanceStatus = \"Needs Manual Review\";\n\n// 1. Direct target role in Job Title\nif (hasAny(title, relevantRolePatterns)) {\n  roleScore = 25;\n  roleRelevanceStatus = \"Relevant Role\";\n}\n\n// 2. Related role in Job Title\nelse if (hasAny(title, relatedRolePatterns)) {\n  roleScore = 15;\n  roleRelevanceStatus = \"Related Role\";\n}\n\n// 3. Clearly unrelated Job Title\nelse if (hasAny(title, clearlyUnrelatedRolePatterns)) {\n  roleScore = 0;\n  roleRelevanceStatus = \"Unrelated Role\";\n}\n\n// 4. Title is not clear, so check actual description\nelse if (hasAny(description, relevantRolePatterns)) {\n  roleScore = 10;\n  roleRelevanceStatus = \"Related Role\";\n}\n\n// 5. No clear match\nelse {\n  roleScore = 5;\n  roleRelevanceStatus = \"Needs Manual Review\";\n}\n\n\n\n  // C. Experience: experience mismatch is deliberately not an automatic rejection.\n  const exp = checkExperience(fullText, title);\n  const experienceScore = exp.score;\n  const experienceStatus = exp.status === \"Eligible\" ? \"Requirement met\" : exp.status === \"Not specified\" ? \"Not specified\" : exp.reason;\n  const experienceNeedsReview = exp.status === \"Needs Manual Review\";\n  if (exp.reason) reasons.push(exp.reason);\n\n  // D. Language requirements.\n  const language = checkLanguages(fullText);\n  if (language.status === \"Needs Manual Review\") reasons.push(language.reason);\n  // The profile currently lists Hindi and English but no proficiency levels.\n  // Missing language from the list is Manual Review, not an assumed inability.\n\n  // E. Location.\n  const loc = checkLocation(location, fullText);\n  const locationScore = loc.score;\n  const locationStatus = loc.status === \"Eligible\" ? \"Worldwide location accepted\" : loc.status === \"Reject\" ? \"Location restricted\" : \"Location restriction needs checking\";\n  if (loc.reason) reasons.push(loc.reason);\n\n  // F. Employment.\n  const employment = checkEmployment(jobType, fullText);\n  const employmentType = employment.type;\n  const employmentStatus = employment.status;\n  if (employment.reason) reasons.push(employment.reason);\n\n  // G. Working hours.\n  const timeCheck = checkWorkingHours(fullText, job);\n  if (timeCheck.reason) reasons.push(timeCheck.reason);\n\n  // H. Final eligibility. Hard exclusions are separated from uncertain information.\n  let eligibilityStatus = \"Eligible\";\n  const hardReject =\n  roleRelevanceStatus === \"Unrelated Role\" ||\n  loc.rejected ||\n  employmentStatus === \"Reject\" ||\n  language.status === \"Reject\" ||\n  timeCheck.status === \"Reject\";\n  const needsReview =\n    roleRelevanceStatus !== \"Relevant Role\" ||\n    experienceNeedsReview ||\n    language.status === \"Needs Manual Review\" ||\n    loc.status === \"Needs Manual Review\" ||\n    employmentStatus === \"Needs Manual Review\" ||\n    timeCheck.status === \"Needs Manual Review\";\n  if (hardReject) eligibilityStatus = \"Reject\";\n  else if (needsReview) eligibilityStatus = \"Needs Manual Review\";\n\n  if (roleRelevanceStatus === \"Needs Manual Review\") reasons.push(\"Job role relevance needs manual verification\");\n  if (roleRelevanceStatus === \"Related Role\") reasons.push(\"Related role; verify actual responsibilities before applying\");\n\n  // I. Total match score (0-100). It is a ranking aid, not an eligibility decision.\n  const totalScore = Math.max(0, Math.min(100, skillScore + roleScore + experienceScore + locationScore));\n  let matchStatus = totalScore >= 70 ? \"Strong Match\" : totalScore >= 50 ? \"Possible Match\" : \"Low Match\";\n  if (eligibilityStatus === \"Reject\") matchStatus = \"Rejected\";\n  else if (eligibilityStatus === \"Needs Manual Review\") matchStatus = \"Needs Manual Review\";\n\n  return {\n    json: {\n      ...job,\n      skill_score: skillScore,\n      role_score: roleScore,\n      experience_score: experienceScore,\n      location_score: locationScore,\n      match_score: totalScore,\n      match_status: matchStatus,\n      matched_skills: unique(matchedSkills),\n      role_relevance_status: roleRelevanceStatus,\n      experience_status: experienceStatus,\n      experience_rejected: false,\n      experience_required_years: exp.requiredYears,\n      language_status: language.status,\n      language_requirements: language.required || [],\n      language_reason: language.reason || \"\",\n      location_status: locationStatus,\n      employment_type: employmentType,\n      employment_status: employmentStatus,\n      working_hours_status: timeCheck.status,\n      working_hours_reason: timeCheck.reason || \"\",\n      employer_timezone: timeCheck.employer_timezone || \"\",\n      employer_shift: timeCheck.employer_shift || \"\",\n      candidate_timezone: candidateTimezone,\n      eligibility_status: eligibilityStatus,\n      eligibility_reasons: unique(reasons),\n      candidate_profile: candidateName,\n      candidate_target: \"Junior AI Automation / n8n\",\n      candidate_availability: `${availableFrom}-${availableUntil} ${candidateTimezone}`,\n      evaluated: true\n    }\n  };\n});"
+      },
+      "id": "c506ebc7-93af-45b3-818a-1489a3d9813d",
+      "name": "Job Eligibility & Scoring",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -176,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "9c5d8fb1-f525-4938-bdc4-fc565ead69a6",
+              "leftValue": "={{ $json.eligibility_status }}",
+              "rightValue": "Eligible",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "e82696c5-693e-4878-a7be-01bc36a83cc4",
+              "leftValue": "={{ $json.eligibility_status }}",
+              "rightValue": "Eligible",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            },
+            {
+              "id": "9414573a-c0f3-4049-9687-77f21f4b27d9",
+              "leftValue": "={{ $json.eligibility_status }}",
+              "rightValue": "Needs Manual Review",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "id": "c2f9ead2-b66a-45fa-97a0-156758206c33",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        16,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "80e7ef4a-d0a9-42f6-9b32-f192adefed82",
+              "name": "Job ID",
+              "value": "={{ $json.id }}",
+              "type": "string"
+            },
+            {
+              "id": "407999c2-2f9b-4c3d-be42-14d75a4153dc",
+              "name": "Job Title",
+              "value": "={{ $json.title ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "74dee7e7-913e-4eb8-963c-907fba6d113f",
+              "name": "Company Name",
+              "value": "={{ $json.company_name ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "79fbf3a6-768f-48b3-8243-befe6cf3d452",
+              "name": "Job URL",
+              "value": "={{ $json.url ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "964dc476-611b-466b-b0e8-55fd08a31d99",
+              "name": "Employment Type",
+              "value": "={{ $json.job_type ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "388faf05-deb7-492d-8ce0-5f0de6b55ef2",
+              "name": "Match Score",
+              "value": "={{ Number($json.match_score ?? 0) }}",
+              "type": "number"
+            },
+            {
+              "id": "8f48212c-fcdd-4b2b-81d6-c80b4fcd1f80",
+              "name": "Role Relevance",
+              "value": "={{ $json.role_relevance_status ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "a871a70a-fab8-42c6-b7d7-4dd3c09071d7",
+              "name": "Experience Status",
+              "value": "={{ $json.experience_status ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "e70256d4-7ce2-4313-aa85-40d60803f186",
+              "name": "Working Hours Status",
+              "value": "={{ $json.working_hours_status ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "cf911da1-485d-4f1f-b758-c5095db1453a",
+              "name": "Employer Timezone",
+              "value": "={{ $json.employer_timezone ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "36f1a80c-7e75-45d1-a88e-1d89fa7638aa",
+              "name": "Employer Working Hours",
+              "value": "={{ $json.employer_shift ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "2c39f36c-6d48-4e18-96fa-8e40d1f69c0c",
+              "name": "Salary",
+              "value": "={{ $json.salary ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "11911c2e-65a0-4591-ba92-b19fc135e4fb",
+              "name": "Location",
+              "value": "={{ $json.candidate_required_location ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "8159d8b5-3dc5-4d27-b71d-4b034e67b7ee",
+              "name": "Date Found",
+              "value": "={{ $now.toISO() }}",
+              "type": "string"
+            },
+            {
+              "id": "b4cda16a-2224-4573-8741-33c0a65d16dc",
+              "name": "Eligibility Status",
+              "value": "={{ $json.eligibility_status ?? \"\" }}",
+              "type": "string"
+            },
+            {
+              "id": "edb7948b-9c33-4efb-90fc-14a01d80a48d",
+              "name": "Application Status",
+              "value": "Not Applied",
+              "type": "string"
+            },
+            {
+              "id": "7746fa7e-e093-474f-8017-c9337bf99dfc",
+              "name": "Notes",
+              "value": "={{ Array.isArray($json.eligibility_reasons) ? $json.eligibility_reasons.join(\"; \") : \"\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        240,
+        -48
+      ],
+      "id": "5969cdf1-d973-472d-b379-61fd19f2e0e7",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "6afa7561-7189-4e52-bdd7-ed7744e57912",
+              "leftValue": "={{ $json[\"Existing Job ID\"] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        -64
+      ],
+      "id": "45238f3e-c862-432b-8eab-eeecd5722226",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1F7g65Pl0QOqVMJ1dJfi0MduGllQ9K1LI-canbtlvE3I",
+          "mode": "list",
+          "cachedResultName": "AI Job Assistant - Eligible Jobs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1F7g65Pl0QOqVMJ1dJfi0MduGllQ9K1LI-canbtlvE3I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Eligible Jobs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1F7g65Pl0QOqVMJ1dJfi0MduGllQ9K1LI-canbtlvE3I/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Job ID",
+              "lookupValue": "={{ $json[\"Job ID\"] }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        288,
+        -368
+      ],
+      "id": "ccd6e297-ef89-4255-9ddf-b131d62d404e",
+      "name": "Get row(s) in sheet",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "13lWXl5syPZ3SRpS",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineByPosition",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        512,
+        -64
+      ],
+      "id": "38775b94-3fcb-4c31-9dac-e751f34832dc",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "70150306-9d0a-4433-af7d-96772bf131c9",
+              "name": "Existing Job ID",
+              "value": "={{ $json[\"Job ID\"] ?? \"\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        480,
+        -368
+      ],
+      "id": "26aeb288-777e-45f9-b31e-1e0de3531bdd",
+      "name": "Prepare Duplicate Result"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1F7g65Pl0QOqVMJ1dJfi0MduGllQ9K1LI-canbtlvE3I",
+          "mode": "list",
+          "cachedResultName": "AI Job Assistant - Eligible Jobs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1F7g65Pl0QOqVMJ1dJfi0MduGllQ9K1LI-canbtlvE3I/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Eligible Jobs",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1F7g65Pl0QOqVMJ1dJfi0MduGllQ9K1LI-canbtlvE3I/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Job ID",
+              "displayName": "Job ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job Title",
+              "displayName": "Job Title",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Job URL",
+              "displayName": "Job URL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Employment Type",
+              "displayName": "Employment Type",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Match Score",
+              "displayName": "Match Score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Role Relevance",
+              "displayName": "Role Relevance",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Experience Status",
+              "displayName": "Experience Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Working Hours Status",
+              "displayName": "Working Hours Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Employer Timezone",
+              "displayName": "Employer Timezone",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Employer Working Hours",
+              "displayName": "Employer Working Hours",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Salary",
+              "displayName": "Salary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Location",
+              "displayName": "Location",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Date Found",
+              "displayName": "Date Found",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Eligibility Status",
+              "displayName": "Eligibility Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Application Status",
+              "displayName": "Application Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Notes",
+              "displayName": "Notes",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Existing Job ID",
+              "displayName": "Existing Job ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        896,
+        -48
+      ],
+      "id": "ae659d4d-1c20-4549-8543-d355c64d3cb4",
+      "name": "Append row in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "13lWXl5syPZ3SRpS",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Candidate Profile",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Candidate Profile": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Filter Relevant Jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Relevant Jobs": {
+      "main": [
+        [
+          {
+            "node": "Job Eligibility & Scoring",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Job Eligibility & Scoring": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Prepare Duplicate Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Append row in sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Duplicate Result": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "05b6277a-978f-41be-af5f-9010c746a1db",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5762917c81132d5a4a4dd048c72bbcd2b374e528708c4b2bc5894a224cfa9793"
+  },
+  "nodeGroups": [],
+  "id": "3Uun4vTuMSDU7WfN",
+  "tags": []
+}
